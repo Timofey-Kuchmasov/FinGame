@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Финансовая битва: командная викторина по финансовой грамотности. Двадцать вопросов, тридцать секунд на ответ.">
+  <title>Финансовая битва</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6.5A1.5 1.5 0 0 1 6.5 5H15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor"/><circle cx="12" cy="12" r="5.6" fill="none" stroke="#0b1020" stroke-opacity=".35" stroke-width="1.6"/></symbol>
+  </svg>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" id="brandHome" aria-label="Финансовая битва, на главную">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Финансовая битва</span>
+      </a>
+      <div class="top-tag"><span class="live-dot" aria-hidden="true"></span>Командная викторина</div>
+    </header>
+
+    <!-- Главная -->
+    <section class="screen active" id="homeScreen" aria-label="Главная">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>Две команды.<br>Двадцать вопросов про деньги.</h1>
+          <p class="hero-description">Бюджет, вклады, кредиты, налоги, страхование и защита от мошенников. На каждый вопрос 30 секунд. Чем сложнее вопрос, тем больше баллов за верный ответ.</p>
+          <button class="primary-button" id="startButton" type="button">Начать игру</button>
+          <dl class="hero-meta">
+            <div><dt>Вопросов</dt><dd class="js-count">20</dd></div>
+            <div><dt>На ответ</dt><dd>30 сек</dd></div>
+            <div><dt>Максимум</dt><dd class="js-max-text">38 баллов</dd></div>
+          </dl>
+        </div>
+        <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- Выбор команды -->
+    <section class="screen" id="teamScreen" aria-label="Выбор команды">
+      <div class="setup-wrap">
+        <h2>Выбери команду</h2>
+        <p class="section-lead">Твой результат войдёт в средний балл выбранной команды.</p>
+        <div class="team-grid">
+          <button class="team-card team-blue" data-team="blue" type="button">
+            <span class="team-symbol" aria-hidden="true">A</span>
+            <span class="team-label">Команда</span>
+            <strong>Синие</strong>
+            <span class="team-choose">Играть за синих</span>
+          </button>
+          <button class="team-card team-orange" data-team="orange" type="button">
+            <span class="team-symbol" aria-hidden="true">B</span>
+            <span class="team-label">Команда</span>
+            <strong>Оранжевые</strong>
+            <span class="team-choose">Играть за оранжевых</span>
+          </button>
+        </div>
+        <div class="rules-strip">
+          <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+          <div><b>Правила</b><small><span class="js-count">20</span> вопросов, 30 секунд на каждый, один верный ответ из четырёх. Не ответишь вовремя, вопрос не засчитается. Вопросы выбираются случайно из общего банка, но состав по сложности у всех одинаковый, поэтому баллы можно сравнивать.</small></div>
+        </div>
+        <button class="text-button" id="backHome" type="button"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>На главную</button>
+      </div>
+    </section>
+
+    <!-- Вопросы -->
+    <section class="screen" id="quizScreen" aria-label="Вопросы">
+      <div class="quiz-top">
+        <div class="quiz-header">
+          <div class="quiz-team blue" id="quizTeam"><span class="team-dot" aria-hidden="true"></span><span id="quizTeamName">Синие</span></div>
+          <div class="quiz-count">Вопрос <b id="questionNumber">1</b> из <span class="js-count">20</span></div>
+          <div class="timer" id="timer" role="timer" aria-label="Осталось секунд"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span id="timeLeft">30</span><small>с</small></div>
+        </div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div class="question-layout">
+        <div class="question-main">
+          <div class="time-bar" id="timeBar" aria-hidden="true"><div class="time-fill" id="timeFill"></div></div>
+          <div class="question-meta">
+            <span class="category-pill" id="category">Личный бюджет</span>
+            <span class="difficulty level-1" id="difficulty"><span class="coins" id="coins" aria-hidden="true"></span><span id="difficultyText">Начальный уровень</span></span>
+          </div>
+          <h2 id="questionText">Загрузка вопроса…</h2>
+          <div class="answers" id="answers" role="group" aria-labelledby="questionText"></div>
+          <div class="feedback" id="feedback" role="status" aria-live="polite" hidden>
+            <p class="feedback-title" id="feedbackTitle"></p>
+            <p class="feedback-text" id="feedbackText"></p>
+          </div>
+          <div class="question-actions">
+            <p class="question-hint" id="questionHint">Выбери один ответ. Можно нажать клавишу 1–4.</p>
+            <button class="primary-button next-button" id="nextButton" type="button" hidden><span id="nextLabel">Дальше</span><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+          </div>
+        </div>
+
+        <aside class="quiz-aside" aria-label="Прогресс">
+          <div class="aside-card">
+            <span class="aside-kicker">Прогресс</span>
+            <div class="progress-ring" id="progressRing"><div><strong id="progressPercent">0%</strong><small>пройдено</small></div></div>
+            <div class="aside-stats"><span>Отвечено</span><b id="answeredCount">0 из 20</b></div>
+            <div class="aside-stats"><span>Набрано</span><b id="liveScore">0 баллов</b></div>
+          </div>
+          <div class="aside-note"><p>Читай условие до конца. В задачах с цифрами сначала посчитай, потом выбирай ответ.</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Результат -->
+    <section class="screen" id="resultScreen" aria-label="Результат">
+      <div class="result-wrap">
+        <p class="result-team" id="resultTeam">Команда «Синие»</p>
+        <h2 id="resultTitle">Игра окончена</h2>
+        <div class="result-score-card">
+          <div class="score-ring" id="scoreRing"><div><strong id="finalScore">0</strong><small id="scoreOf">из 38</small></div></div>
+          <p class="score-word" id="scoreWord">баллов</p>
+          <div class="result-breakdown">
+            <div><b id="correctCount">0</b><span>верных</span></div>
+            <div><b id="wrongCount">0</b><span>ошибок</span></div>
+            <div><b id="accuracy">0%</b><span>точность</span></div>
+          </div>
+        </div>
+        <p class="result-message">Скопируй результат и отправь организатору. Средний балл команды считают отдельно: сумму баллов делят на число участников.</p>
+        <div class="result-actions">
+          <button class="primary-button" id="copyResult" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Скопировать результат</span></button>
+          <button class="secondary-button" id="restartButton" type="button">На главную</button>
+        </div>
+        <details class="review" id="review" hidden>
+          <summary id="reviewSummary">Разбор ошибок</summary>
+          <ol class="review-list" id="reviewList"></ol>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
